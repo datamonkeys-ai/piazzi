@@ -12,7 +12,7 @@ RUN cmake -S cpp -B cpp/build -G Ninja -DASTRO_GUI=OFF -DCMAKE_BUILD_TYPE=Releas
  && cmake --build cpp/build
 
 # python:3.13-slim (pinned by digest; update with `docker buildx imagetools inspect python:3.13-slim`)
-FROM python@sha256:2d44738ebf4ce5f63b9d9ea871e9c7cfdc0426f7b0c97cac915fd88ded1d86bb AS runtime
+FROM python@sha256:e4bc83a3314d078d651f06c8440e9a03ba892ee2f6577437f174abd8731fb343 AS runtime
 RUN useradd --create-home --uid 10001 astro
 COPY --from=build /src/cpp/build/piazzi /usr/local/bin/piazzi
 COPY web/ /app/web/
