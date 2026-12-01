@@ -4,7 +4,7 @@
 #   docker run --rm -p 8777:8777 piazzi            # web version at http://localhost:8777
 #   docker run --rm -v "$PWD/imgs:/data" piazzi piazzi --help
 # debian:bookworm-slim (pinned by digest; update with `docker buildx imagetools inspect debian:bookworm-slim`)
-FROM debian@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 AS build
+FROM debian@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends cmake ninja-build g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY cpp/ cpp/
